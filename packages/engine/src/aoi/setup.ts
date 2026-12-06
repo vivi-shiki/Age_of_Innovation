@@ -20,6 +20,7 @@ import { isFuturistSetup } from "./futurist.js";
 import { initialHexes, parseMap } from "./map.js";
 import { addBundles, gainResources } from "./resources.js";
 import { randomInt, seedFromString, shuffle } from "./rng.js";
+import { decodeSetupSeed, setupSeedOptions } from "./setupSeed.js";
 import { neutralFaction, startingScholarSpaces } from "./twoPlayer.js";
 import {
     CONTRACT_VERSION,
@@ -34,6 +35,10 @@ import {
  * 人数或地图不对时直接抛错：这是服务端代码写错了，不是玩家操作的问题。
  */
 export function createGame(options: SetupOptions, seed: string): GameState {
+    const imported = decodeSetupSeed(seed);
+    if (imported && JSON.stringify(setupSeedOptions(options)) !== JSON.stringify(imported.options)) {
+        throw new Error("导入种子的开局选项与 options 不一致");
+    }
     const n = options.playerCount;
     if (!Number.isInteger(n) || n < 2 || n > 5) throw new Error(`人数必须是 2~5，收到 ${n}`);
     const mapDef = MAPS[options.mapId];
@@ -50,7 +55,7 @@ export function createGame(options: SetupOptions, seed: string): GameState {
     // 随机选起始玩家，然后按座位顺时针排行动顺序
     let start: number;
     [start, rng] = randomInt(rng, n);
-    const turnOrder = Array.from({ length: n }, (_, i) => (start + i) % n);
+    const turnOrder = Array.from({ length: n }, (_, i) => ((imported?.firstSeat ?? start) + i) % n);
 
     // 两种开局方式摆的东西不一样
     // 开了过去与未来扩展：扩展的板块也混进随机池（没开时和以前一模一样）
@@ -80,10 +85,10 @@ export function createGame(options: SetupOptions, seed: string): GameState {
         const all = options.setupMode.all === true;
         const lay = <T>(ids: readonly T[], count: number): T[] => (all ? [...ids] : take(ids).slice(0, count));
         draft = {
-            planning: lay(PLANNING_IDS, DRAFT_PLANNING),
-            faction: lay(factionPool, n + DRAFT_EXTRA.faction),
-            bonusTile: lay(bonusPool, n + DRAFT_EXTRA.bonusTile),
-            palaceTile: lay(otherPalaces, n + DRAFT_EXTRA.palaceTile),
+            planning: imported?.draft.planning ?? lay(PLANNING_IDS, DRAFT_PLANNING),
+            faction: imported?.draft.faction ?? lay(factionPool, n + DRAFT_EXTRA.faction),
+            bonusTile: imported?.draft.bonusTile ?? lay(bonusPool, n + DRAFT_EXTRA.bonusTile),
+            palaceTile: imported?.draft.palaceTile ?? lay(otherPalaces, n + DRAFT_EXTRA.palaceTile),
             picks: Array.from({ length: n }, (): DraftPicks => ({
                 planning: null, faction: null, bonusTile: null, palaceTile: null,
             })),
@@ -91,16 +96,16 @@ export function createGame(options: SetupOptions, seed: string): GameState {
     }
 
     // 下面三样按原来的顺序洗（洗的顺序一变，同一个种子开出来的局就不一样了）
-    const bookActions = take(expansion ? [...BOOK_ACTION_IDS, ...EXPANSION_BOOK_ACTION_IDS] : BOOK_ACTION_IDS).slice(0, 3);
-    const roundScores = pickRoundScores(take(ROUND_SCORE_IDS));
+    const bookActions = imported?.bookActions ?? take(expansion ? [...BOOK_ACTION_IDS, ...EXPANSION_BOOK_ACTION_IDS] : BOOK_ACTION_IDS).slice(0, 3);
+    const roundScores = imported?.roundScores ?? pickRoundScores(take(ROUND_SCORE_IDS));
     // 终局回合计分板块不能和第 6 轮的回合计分板块是同一种建筑
-    const finalRoundScore = pickFinalRoundScore(take(FINAL_ROUND_SCORE_IDS), roundScores[5]);
+    const finalRoundScore = imported?.finalRoundScore ?? pickFinalRoundScore(take(FINAL_ROUND_SCORE_IDS), roundScores[5]);
     // 能力板块：没开扩展时洗基础的 12 种（和以前一样）；开了扩展时连扩展的一起洗，取前 12 种，剩下的这局不用
-    const competencyOrder = take(expansion ? [...COMPETENCY_IDS, ...EXPANSION_COMPETENCY_IDS] : COMPETENCY_IDS);
+    const competencyOrder = imported?.competencyOrder ?? take(expansion ? [...COMPETENCY_IDS, ...EXPANSION_COMPETENCY_IDS] : COMPETENCY_IDS);
     const competencyGrid = layCompetencies(competencyOrder);
     const competenciesOut = competencyOrder.slice(COMPETENCY_SLOTS);
     // 创新板块最后洗：放在别的东西后面，同一个种子开出来的局别的地方都和以前一样
-    const innovationDisplay = layInnovations(take(expansion ? [...INNOVATION_IDS, ...EXPANSION_INNOVATION_IDS] : INNOVATION_IDS), n);
+    const innovationDisplay = layInnovations(imported?.innovationOrder ?? take(expansion ? [...INNOVATION_IDS, ...EXPANSION_INNOVATION_IDS] : INNOVATION_IDS), n);
     // 双人局再抽一块区域计分板块，摆好中立派系（twoPlayer.ts）。放在最后抽，3~5 人局开出来的和以前一样
     const neutral = n === 2 ? neutralFaction(take(AREA_SCORE_TILES)[0], roundScores) : null;
 

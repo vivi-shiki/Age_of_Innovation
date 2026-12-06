@@ -6,6 +6,7 @@ export * from "./scoring.js";
 export * from "./map.js";
 export * from "./city.js";
 export * from "./rng.js";
+export * from "./setupSeed.js";
 export * from "./resources.js";
 export * from "./content/index.js";
 export * from "./income.js";

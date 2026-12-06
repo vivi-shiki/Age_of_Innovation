@@ -1,0 +1,457 @@
+{
+  "moves": [
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-0",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "faction",
+            "id": "psychics"
+          }
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-1",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "faction",
+            "id": "inventors"
+          }
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-2",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "faction",
+            "id": "moles"
+          }
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-3",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "bonusTile",
+            "id": "spadeAction"
+          }
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-4",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "palaceTile",
+            "id": 14
+          }
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-5",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "bonusTile",
+            "id": "levelAction"
+          }
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-6",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "palaceTile",
+            "id": 13
+          }
+        }
+      }
+    },
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-7",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "palaceTile",
+            "id": 9
+          }
+        }
+      }
+    },
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-8",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "bonusTile",
+            "id": "bigBuildingsPass"
+          }
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-9",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "planning",
+            "id": "desert"
+          }
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-10",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "planning",
+            "id": "swamp"
+          }
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-11",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "faction",
+            "id": "omar"
+          }
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-12",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "planning",
+            "id": "mountain"
+          }
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-13",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "palaceTile",
+            "id": 10
+          }
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-14",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "bonusTile",
+            "id": "power4coins2"
+          }
+        }
+      }
+    },
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "draftPick-15",
+        "choice": {
+          "kind": "draftPick",
+          "item": {
+            "category": "planning",
+            "id": "lake"
+          }
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-0",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "C5"
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-1",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "H6"
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-2",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "D5"
+        }
+      }
+    },
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-3",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "B5"
+        }
+      }
+    },
+    {
+      "seat": 3,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-4",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "C2"
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-5",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "H7"
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-6",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "C3"
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-7",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "F6"
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "initialWorkshop-8",
+        "choice": {
+          "kind": "initialWorkshop",
+          "hex": "D2",
+          "tower": true
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "setup-competency-2",
+        "choice": {
+          "kind": "competency",
+          "tile": "incomeToolLevel"
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "setup-spade-2",
+        "choice": {
+          "kind": "spades",
+          "hex": "C6",
+          "build": false
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "move": {
+        "t": "decide",
+        "id": "income-1-0",
+        "choice": {
+          "kind": "bookColor",
+          "books": {
+            "banking": 1
+          }
+        }
+      }
+    },
+    {
+      "seat": 2,
+      "move": {
+        "t": "decide",
+        "id": "income-1-2-incomeToolLevel-0",
+        "choice": {
+          "kind": "scienceLevels",
+          "discipline": "medicine"
+        }
+      }
+    }
+  ],
+  "expectedCounters": [
+    {
+      "seat": 0,
+      "field": "coins",
+      "value": 19
+    },
+    {
+      "seat": 0,
+      "field": "power1",
+      "value": 3
+    },
+    {
+      "seat": 0,
+      "field": "power2",
+      "value": 9
+    },
+    {
+      "seat": 0,
+      "field": "power3",
+      "value": 0
+    },
+    {
+      "seat": 1,
+      "field": "coins",
+      "value": 15
+    },
+    {
+      "seat": 1,
+      "field": "power1",
+      "value": 3
+    },
+    {
+      "seat": 1,
+      "field": "power2",
+      "value": 9
+    },
+    {
+      "seat": 1,
+      "field": "power3",
+      "value": 0
+    },
+    {
+      "seat": 2,
+      "field": "coins",
+      "value": 17
+    },
+    {
+      "seat": 2,
+      "field": "power1",
+      "value": 0
+    },
+    {
+      "seat": 2,
+      "field": "power2",
+      "value": 12
+    },
+    {
+      "seat": 2,
+      "field": "power3",
+      "value": 0
+    },
+    {
+      "seat": 3,
+      "field": "coins",
+      "value": 15
+    },
+    {
+      "seat": 3,
+      "field": "power1",
+      "value": 5
+    },
+    {
+      "seat": 3,
+      "field": "power2",
+      "value": 7
+    },
+    {
+      "seat": 3,
+      "field": "power3",
+      "value": 0
+    }
+  ]
+}
