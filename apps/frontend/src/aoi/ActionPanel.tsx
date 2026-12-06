@@ -53,15 +53,15 @@ export function StatusLine({ state, actor, name, send, last }: {
     const mine = isMine(state, actor, send);
     let text: ReactNode;
     if (state.phase === "ended") {
-        text = <>游戏结束{state.finalScores && <>：<strong>{winnerText(state.finalScores, name)}</strong></>}</>;
+        text = <>游戏结束{state.finalScores && <> · <strong>{winnerText(state.finalScores, name)}</strong></>}</>;
     } else if (d !== undefined) {
-        text = <><strong>{name(d.seat)}</strong>{mine ? "：" : " 正在决定："}{describeDecision(d, name)}</>;
+        text = <><strong>{name(d.seat)}</strong> · {describeDecision(d, name)}</>;
     } else if (turn) {
         text = mine
             ? turn.mainActionDone
-                ? <><strong>{name(turn.seat)}</strong>：主行动做完了，还可以做自由行动，然后结束回合</>
-                : <><strong>{name(turn.seat)}</strong>：做一个主行动<span className="status-hint">在下面选一种行动，或者直接点地图格子、行动格、学者格</span></>
-            : <><strong>{name(turn.seat)}</strong> 正在行动</>;
+                ? <><strong>{name(turn.seat)}</strong> · 自由行动 / 结束回合</>
+                : <><strong>{name(turn.seat)}</strong> · 选主行动</>
+            : <><strong>{name(turn.seat)}</strong> 行动中</>;
     } else {
         text = "等待下一步";
     }
@@ -100,9 +100,8 @@ export function ActionPanel({ state, actor, name, hexName, send, legal, sendSeq,
         body = (
             <>
                 <p className="prompt-text">
-                    <strong>{name(d.seat)}</strong>
-                    {mine ? "：" : " 正在决定："}{describeDecision(d, name)}
-                    {waiting > 0 && <span className="prompt-queue">后面还有 {waiting} 个决定</span>}
+                    <strong>{name(d.seat)}</strong> · {describeDecision(d, name)}
+                    {waiting > 0 && <span className="prompt-queue">+{waiting} 项待定</span>}
                 </p>
                 {mine && <DecisionControls state={state} d={d} hexName={hexName} send={send!} />}
             </>
@@ -110,14 +109,14 @@ export function ActionPanel({ state, actor, name, hexName, send, legal, sendSeq,
     } else if (turn) {
         body = mine
             ? <MyTurn state={state} me={actor!} name={name} hexName={hexName} send={send!} sendSeq={sendSeq ?? ((moves) => moves.forEach(send!))} legal={legal} menu={menu} onMenu={onMenu} passing={passing} onPassing={onPassing} />
-            : <p className="actions-wait">等待 <strong>{name(turn.seat)}</strong> 行动…</p>;
+            : <p className="actions-wait">等待 <strong>{name(turn.seat)}</strong>…</p>;
     } else {
         body = <p className="actions-wait">等待下一步</p>;
     }
 
     return (
         <section ref={panel} className={mine ? "actions actions-mine" : "actions"} aria-label="行动">
-            <h3 className="actions-title">{mine ? "轮到你 · 行动" : "行动"}</h3>
+            <h3 className="actions-title">{mine ? "轮到你" : "行动"}</h3>
             <div className="actions-body">{body}</div>
         </section>
     );
@@ -143,43 +142,43 @@ function DecisionControls({ state, d, hexName, send }: {
         case "leech":
             return <span className="prompt-buttons">{option("yes", { kind: "leech", accept: true }, "接受", true)}{option("no", { kind: "leech", accept: false }, "不要")}</span>;
         case "scienceLevels":
-            return <span className="prompt-buttons">{hint("在学科板上点一条轨道")}{option("skip", { kind: "scienceLevels", skip: true }, "放弃")}</span>;
+            return <span className="prompt-buttons">{hint("点右侧学科轨")}{option("skip", { kind: "scienceLevels", skip: true }, "放弃")}</span>;
         case "bookColor":
             return <BookColorPicker key={d.id} count={d.count} onDone={(books) => send({ t: "decide", id: d.id, choice: { kind: "bookColor", books } })} />;
         case "competency":
-            return <span className="prompt-buttons">{hint("在右边的能力板块里点一张亮起来的")}</span>;
+            return <span className="prompt-buttons">{hint("点右侧亮起能力板块")}</span>;
         case "palaceTile":
-            return <span className="prompt-buttons">{hint("在右边点一块宫殿板块")}</span>;
+            return <span className="prompt-buttons">{hint("点右侧宫殿板块")}</span>;
         case "cityTile":
-            return <span className="prompt-buttons">{hint("在右边点一种城市板块")}</span>;
+            return <span className="prompt-buttons">{hint("点右侧城市板块")}</span>;
         case "initialWorkshop":
             return (
                 <span className="prompt-buttons">
-                    {hint(!canPlaceSetupTower(state, d.seat) ? "在地图上点一个亮框格子"
-                        : canPlaceSetupWorkshop(state, d.seat) ? "在地图上点一个亮框格子，选这次放工坊还是中立塔"
-                            : "在地图上点一个亮框格子放中立塔")}
+                    {hint(!canPlaceSetupTower(state, d.seat) ? "点亮框格放工坊"
+                        : canPlaceSetupWorkshop(state, d.seat) ? "点亮框格放工坊或中立塔"
+                            : "点亮框格放中立塔")}
                 </span>
             );
         case "spades":
-            return <span className="prompt-buttons">{hint(d.spades === 0 ? "在地图上点一个亮框的家园地形格子，免费建工坊" : `在地图上点一个亮框格子${d.canBuild ? (d.freeWorkshop === true ? "，可以顺带建工坊（工坊不花钱）；只改造不建，或者放弃铲子，接着还能把免费工坊建在家园地形上" : "，可以顺带建工坊") : ""}${d.spades > 1 ? "；每格可以只用几把，剩下的留给下一格" : ""}`)}{option("skip", { kind: "spades", skip: true }, d.freeWorkshop === true ? (d.spades > 0 ? "放弃铲子" : "不建工坊") : "放弃")}</span>;
+            return <span className="prompt-buttons">{hint(d.spades === 0 ? "点亮框家园格免费建工坊" : "点亮框格改造")}{option("skip", { kind: "spades", skip: true }, d.freeWorkshop === true ? (d.spades > 0 ? "放弃铲子" : "不建工坊") : "放弃")}</span>;
         case "bridge": {
             // 能架的桥一般没几座，直接列成按钮；也可以在地图上点桥的一头
             const options = bridgeOptions(state, d.seat);
             return (
                 <span className="prompt-buttons">
-                    {options.length === 0 && hint("没有能架桥的地方，只能放弃")}
+                    {options.length === 0 && hint("无合法桥位")}
                     {options.map((o) => option(`${o.a}-${o.b}`, { kind: "bridge", a: o.a, b: o.b }, `${hexName(o.a)}—${hexName(o.b)}`))}
                     {option("skip", { kind: "bridge", skip: true }, "放弃建桥")}
                 </span>
             );
         }
         case "neutralBuilding":
-            return <span className="prompt-buttons">{hint("在地图上点一个亮框格子；不是家园地形的话要用工具买铲子")}{option("skip", { kind: "neutralBuilding", skip: true }, "不放")}</span>;
+            return <span className="prompt-buttons">{hint("点地图亮框格")}{option("skip", { kind: "neutralBuilding", skip: true }, "不放")}</span>;
         case "placeBuilding":
             // 开局放的塔（奥马尔）、大学（僧侣）不能不放
             return (
                 <span className="prompt-buttons">
-                    {hint("在地图上点一个亮框格子（自己家园地形的空格，哪里都行）")}
+                    {hint("点地图亮框格")}
                     {state.phase !== "setup" && option("skip", { kind: "placeBuilding", skip: true }, "不放")}
                 </span>
             );
@@ -219,10 +218,10 @@ function DecisionControls({ state, d, hexName, send }: {
             const none = chronoOptions(state, d.seat).length === 0;
             return (
                 <span className="prompt-buttons">
-                    {none ? hint(state.players[d.seat].scholarsInSupply === 0 ? "供应区没有学者了，放不了"
-                        : chronoLeft(state) === 0 ? "9 个时间旅行板块都放出去了，放不了" : "可达范围内没有空格子，放不了")
-                        : hint("在地图上点一个亮框格子放时间旅行板块（供应区的 1 个学者放上去）")}
-                    {none && option("skip", { kind: "chrono", skip: true }, "放不了，跳过")}
+                    {none ? hint(state.players[d.seat].scholarsInSupply === 0 ? "供应区无学者"
+                        : chronoLeft(state) === 0 ? "时间旅行板块已放完" : "可达范围内无空格")
+                        : hint("点亮框格放时间旅行板块")}
+                    {none && option("skip", { kind: "chrono", skip: true }, "跳过")}
                 </span>
             );
         }

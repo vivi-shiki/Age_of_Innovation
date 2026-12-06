@@ -46,8 +46,8 @@ function SetupChoices({ state, actor, name, send }: Props) {
         return (
             <section className="setup" aria-label="选开局组合">
                 <p className="setup-title">
-                    {d?.kind === "pickSet" ? `${name(d.seat)}选一组：规划板 + 派系 + 回合奖励板块` : "开局组合"}
-                    <small className="setup-rules">派系：{factionRulesText(state.options)}（鼠标停在派系板上看能力）</small>
+                    {d?.kind === "pickSet" ? `${name(d.seat)} · 选开局组合` : "开局组合"}
+                    <small className="setup-rules">{factionRulesText(state.options)}</small>
                 </p>
                 <ul className="setup-sets">
                     {state.board.setupSets.map((set) => {

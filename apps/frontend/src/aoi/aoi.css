@@ -281,8 +281,9 @@ body:has(.aoi-root.table) { overflow: hidden; }
     font: 700 9px var(--sans); fill: #FFFFFF; text-anchor: middle; dominant-baseline: central;
     stroke: rgba(10,8,4,.8); stroke-width: 2.6px; paint-order: stroke;
 }
-.targets polygon { fill: rgba(255,241,208,.2); stroke: var(--pick); stroke-width: 3.2; filter: drop-shadow(0 0 4px rgba(255, 241, 208, .9)); }
-.targets .selected { fill: none; stroke: #FFFFFF; stroke-width: 3.6; }
+.targets polygon { fill: rgba(255,241,208,.2); stroke: var(--pick); stroke-width: 3.2; filter: drop-shadow(0 0 4px rgba(255, 241, 208, .9)); animation: target-pulse 1.8s ease-in-out infinite; }
+@keyframes target-pulse { 50% { fill: rgba(255,241,208,.09); stroke-opacity: .65; } }
+.targets .selected { fill: none; stroke: #FFFFFF; stroke-width: 3.6; animation: none; }
 
 /* 回合轨：叠在地图贴图左边那一条上（位置见 RoundTrack.tsx） */
 .roundtrack { position: absolute; inset: 0; pointer-events: none; }
@@ -387,7 +388,7 @@ body:has(.aoi-root.table) { overflow: hidden; }
 .stepper button:disabled { opacity: .35; cursor: not-allowed; }
 .stepper .num { min-width: 1.2em; text-align: center; }
 
-.hexpanel { position: absolute; z-index: 12; width: 290px; padding: 10px 12px 8px; display: grid; gap: 6px; }
+.hexpanel { position: absolute; z-index: 12; width: 260px; padding: 8px 10px; display: grid; gap: 6px; }
 .hexpanel-right { margin-left: 42px; }
 .hexpanel-left { margin-left: -42px; }
 .hexpanel header { display: flex; align-items: center; gap: 8px; }

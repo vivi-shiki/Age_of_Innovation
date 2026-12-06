@@ -78,7 +78,7 @@ export function MapBoard({ geo, state, name, reach, targets, selected, onHexClic
                                 if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onHexClick(h.id); }
                             }}
                         >
-                            <title>{`${title}。引擎编号 ${h.id}`}</title>
+                            <title>{title}</title>
                             {changed && (
                                 <>
                                     <image

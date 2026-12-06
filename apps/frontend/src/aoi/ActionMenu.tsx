@@ -47,7 +47,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
         const choices = passChoices(state, me).filter((c) => c.error === null);
         return (
             <>
-                <p className="prompt-text">{who}：pass，选一块回合奖励板块带走（上面的金币一起拿）<span className="prompt-hint">右边亮起来的板块也能点</span></p>
+                <p className="prompt-text">{who} · pass，选回合奖励板块</p>
                 <span className="prompt-buttons">
                     <button type="button" className="btn btn-quiet btn-small" onClick={() => onPassing(false)}>← 返回</button>
                     {choices.map((c) => <ChoiceButton key={c.label} choice={c} send={send} small />)}
@@ -60,7 +60,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
     if (menu.kind === "book" && menu.book !== null) {
         return (
             <>
-                <p className="prompt-text">{who}：书本行动 · {BOOK_ACTION_LABEL[menu.book]}</p>
+                <p className="prompt-text">{who} · {BOOK_ACTION_LABEL[menu.book]}</p>
                 <span className="prompt-buttons">
                     {back({ ...NO_MENU, kind: "book" })}
                     <span className="menu-pop">
@@ -75,7 +75,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
     if (menu.kind === "innovation" && menu.innovation !== null) {
         return (
             <>
-                <p className="prompt-text">{who}：研发创新 · {innovationLabel(menu.innovation, state.options).name}</p>
+                <p className="prompt-text">{who} · 研发 {innovationLabel(menu.innovation, state.options).name}</p>
                 <span className="prompt-buttons">
                     {back({ ...NO_MENU, kind: "innovation" })}
                     <span className="menu-pop">
@@ -98,7 +98,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
         const choices = reachable.length > 0 ? reachable : all;
         return (
             <>
-                <p className="prompt-text">{who}：{MENU_LABEL[kind]} · {hexName(menu.hex)}<span className="prompt-hint">选一种做法</span></p>
+                <p className="prompt-text">{who} · {MENU_LABEL[kind]} {hexName(menu.hex)}</p>
                 <span className="prompt-buttons">
                     {back({ ...NO_MENU, kind })}
                     {choices.map((c) => <ChoiceButton key={c.label} choice={c} send={send} showCost />)}
@@ -111,7 +111,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
     if (menu.kind !== null) {
         return (
             <>
-                <p className="prompt-text">{who}：{MENU_LABEL[menu.kind]}<span className="prompt-hint">{KIND_HINT[menu.kind]}</span></p>
+                <p className="prompt-text">{who} · {MENU_LABEL[menu.kind]}{KIND_HINT[menu.kind] && <span className="prompt-hint"> · {KIND_HINT[menu.kind]}</span>}</p>
                 <span className="prompt-buttons">
                     {back(NO_MENU)}
                     <KindOptions state={state} me={me} hexName={hexName} send={send} sendSeq={sendSeq} legal={legal} kind={menu.kind} onMenu={onMenu} />
@@ -129,8 +129,7 @@ export function MyTurn({ state, me, name, hexName, send, sendSeq, legal, menu, o
     return (
         <>
             <p className="prompt-text">
-                {who}：{mainDone ? "主行动做完了。还可以做自由行动，然后结束回合" : "做一个主行动"}
-                {!mainDone && <span className="prompt-hint">选一种行动，或者直接点地图格子、行动格、学者格</span>}
+                {who} · {mainDone ? "自由行动 / 结束回合" : "选主行动"}
             </p>
             <span className="prompt-buttons action-bar">
                 {ACTION_GROUPS.map((g) => {
@@ -164,20 +163,20 @@ const ACTION_GROUPS: { id: string; label: string; kinds: MenuKind[] }[] = [
 
 /** 第 2 步提示条上的说明 */
 const KIND_HINT: Record<MenuKind, string> = {
-    build: "选一格（地图上描了亮框），数字是改成家园地形要几铲",
-    upgrade: "选一座建筑（地图上描了亮框）",
-    annex: "选一座建筑（地图上描了亮框）",
-    scholar: "选一门学科",
+    build: "点地图亮框格",
+    upgrade: "点亮框建筑",
+    annex: "点亮框建筑",
+    scholar: "选学科",
     sailing: "",
     terraforming: "",
-    power: "选一个能量行动",
-    book: "选一个书本行动，再选付哪几本书",
-    innovation: "选一块创新板块（右边展示区亮起来的也能点），再选付哪几本书",
-    special: "选一个特殊行动；要选建筑的（宫殿板块），直接点地图上亮框的建筑",
-    toolBridge: "选桥的一头（地图上描了亮框），再选另一头；桥可以跨过陆地格",
+    power: "选能量行动",
+    book: "选书本行动",
+    innovation: "选创新板块",
+    special: "选特殊行动或点亮框建筑",
+    toolBridge: "点亮框格",
     pass: "",
-    riverCity: "选隔着哪一格河：点地图上亮框的河流格，或者点下面的按钮",
-    unlock: "花 1 个解锁拿掉哪个行动格上的叉（每回合 1 个，主行动之前）；桌面上盖着叉、亮起来的格也能直接点",
+    riverCity: "点亮框河流格",
+    unlock: "点带叉行动格解锁",
 };
 
 /**
