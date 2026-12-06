@@ -1,0 +1,1214 @@
+{
+  "table_id": "949786771",
+  "game": "ageofinnovation",
+  "initial_state": {
+    "game_version": "g_10.1.0",
+    "material_version": "m_10.0.0",
+    "faction_selection_option": 5,
+    "current_round": 1,
+    "players_number": 4,
+    "gamestate": {
+      "id": 151
+    },
+    "players": {
+      "90832071": {
+        "id": "90832071",
+        "name": "DonChisciotte96"
+      },
+      "92094455": {
+        "id": "92094455",
+        "name": "Sertuy"
+      },
+      "95667356": {
+        "id": "95667356",
+        "name": "Kira1701"
+      },
+      "95699177": {
+        "id": "95699177",
+        "name": "seiya0731"
+      }
+    },
+    "board_terrain_spaces": {
+      "A1": {
+        "bts_id": "A1",
+        "bts_terrain": "forest"
+      },
+      "A10": {
+        "bts_id": "A10",
+        "bts_terrain": "swamp"
+      },
+      "A11": {
+        "bts_id": "A11",
+        "bts_terrain": "plains"
+      },
+      "A12": {
+        "bts_id": "A12",
+        "bts_terrain": "desert"
+      },
+      "A13": {
+        "bts_id": "A13",
+        "bts_terrain": "river"
+      },
+      "A2": {
+        "bts_id": "A2",
+        "bts_terrain": "river"
+      },
+      "A3": {
+        "bts_id": "A3",
+        "bts_terrain": "lakes"
+      },
+      "A4": {
+        "bts_id": "A4",
+        "bts_terrain": "swamp"
+      },
+      "A5": {
+        "bts_id": "A5",
+        "bts_terrain": "plains"
+      },
+      "A6": {
+        "bts_id": "A6",
+        "bts_terrain": "wasteland"
+      },
+      "A7": {
+        "bts_id": "A7",
+        "bts_terrain": "mountains"
+      },
+      "A8": {
+        "bts_id": "A8",
+        "bts_terrain": "river"
+      },
+      "A9": {
+        "bts_id": "A9",
+        "bts_terrain": "lakes"
+      },
+      "B1": {
+        "bts_id": "B1",
+        "bts_terrain": "mountains"
+      },
+      "B10": {
+        "bts_id": "B10",
+        "bts_terrain": "mountains"
+      },
+      "B11": {
+        "bts_id": "B11",
+        "bts_terrain": "lakes"
+      },
+      "B12": {
+        "bts_id": "B12",
+        "bts_terrain": "river"
+      },
+      "B13": {
+        "bts_id": "B13",
+        "bts_terrain": "swamp"
+      },
+      "B2": {
+        "bts_id": "B2",
+        "bts_terrain": "river"
+      },
+      "B3": {
+        "bts_id": "B3",
+        "bts_terrain": "river"
+      },
+      "B4": {
+        "bts_id": "B4",
+        "bts_terrain": "forest"
+      },
+      "B5": {
+        "bts_id": "B5",
+        "bts_terrain": "lakes"
+      },
+      "B6": {
+        "bts_id": "B6",
+        "bts_terrain": "forest"
+      },
+      "B7": {
+        "bts_id": "B7",
+        "bts_terrain": "desert"
+      },
+      "B8": {
+        "bts_id": "B8",
+        "bts_terrain": "river"
+      },
+      "B9": {
+        "bts_id": "B9",
+        "bts_terrain": "forest"
+      },
+      "C1": {
+        "bts_id": "C1",
+        "bts_terrain": "wasteland"
+      },
+      "C10": {
+        "bts_id": "C10",
+        "bts_terrain": "wasteland"
+      },
+      "C11": {
+        "bts_id": "C11",
+        "bts_terrain": "river"
+      },
+      "C12": {
+        "bts_id": "C12",
+        "bts_terrain": "river"
+      },
+      "C13": {
+        "bts_id": "C13",
+        "bts_terrain": "wasteland"
+      },
+      "C2": {
+        "bts_id": "C2",
+        "bts_terrain": "lakes"
+      },
+      "C3": {
+        "bts_id": "C3",
+        "bts_terrain": "swamp"
+      },
+      "C4": {
+        "bts_id": "C4",
+        "bts_terrain": "river"
+      },
+      "C5": {
+        "bts_id": "C5",
+        "bts_terrain": "mountains"
+      },
+      "C6": {
+        "bts_id": "C6",
+        "bts_terrain": "plains"
+      },
+      "C7": {
+        "bts_id": "C7",
+        "bts_terrain": "swamp"
+      },
+      "C8": {
+        "bts_id": "C8",
+        "bts_terrain": "river"
+      },
+      "C9": {
+        "bts_id": "C9",
+        "bts_terrain": "river"
+      },
+      "D1": {
+        "bts_id": "D1",
+        "bts_terrain": "desert"
+      },
+      "D10": {
+        "bts_id": "D10",
+        "bts_terrain": "river"
+      },
+      "D11": {
+        "bts_id": "D11",
+        "bts_terrain": "plains"
+      },
+      "D12": {
+        "bts_id": "D12",
+        "bts_terrain": "mountains"
+      },
+      "D13": {
+        "bts_id": "D13",
+        "bts_terrain": "forest"
+      },
+      "D2": {
+        "bts_id": "D2",
+        "bts_terrain": "mountains"
+      },
+      "D3": {
+        "bts_id": "D3",
+        "bts_terrain": "wasteland"
+      },
+      "D4": {
+        "bts_id": "D4",
+        "bts_terrain": "river"
+      },
+      "D5": {
+        "bts_id": "D5",
+        "bts_terrain": "desert"
+      },
+      "D6": {
+        "bts_id": "D6",
+        "bts_terrain": "wasteland"
+      },
+      "D7": {
+        "bts_id": "D7",
+        "bts_terrain": "river"
+      },
+      "D8": {
+        "bts_id": "D8",
+        "bts_terrain": "swamp"
+      },
+      "D9": {
+        "bts_id": "D9",
+        "bts_terrain": "river"
+      },
+      "E1": {
+        "bts_id": "E1",
+        "bts_terrain": "plains"
+      },
+      "E10": {
+        "bts_id": "E10",
+        "bts_terrain": "lakes"
+      },
+      "E11": {
+        "bts_id": "E11",
+        "bts_terrain": "wasteland"
+      },
+      "E12": {
+        "bts_id": "E12",
+        "bts_terrain": "desert"
+      },
+      "E13": {
+        "bts_id": "E13",
+        "bts_terrain": "plains"
+      },
+      "E2": {
+        "bts_id": "E2",
+        "bts_terrain": "forest"
+      },
+      "E3": {
+        "bts_id": "E3",
+        "bts_terrain": "plains"
+      },
+      "E4": {
+        "bts_id": "E4",
+        "bts_terrain": "desert"
+      },
+      "E5": {
+        "bts_id": "E5",
+        "bts_terrain": "river"
+      },
+      "E6": {
+        "bts_id": "E6",
+        "bts_terrain": "river"
+      },
+      "E7": {
+        "bts_id": "E7",
+        "bts_terrain": "river"
+      },
+      "E8": {
+        "bts_id": "E8",
+        "bts_terrain": "forest"
+      },
+      "E9": {
+        "bts_id": "E9",
+        "bts_terrain": "mountains"
+      },
+      "F1": {
+        "bts_id": "F1",
+        "bts_terrain": "swamp"
+      },
+      "F10": {
+        "bts_id": "F10",
+        "bts_terrain": "river"
+      },
+      "F11": {
+        "bts_id": "F11",
+        "bts_terrain": "swamp"
+      },
+      "F12": {
+        "bts_id": "F12",
+        "bts_terrain": "lakes"
+      },
+      "F13": {
+        "bts_id": "F13",
+        "bts_terrain": "wasteland"
+      },
+      "F2": {
+        "bts_id": "F2",
+        "bts_terrain": "river"
+      },
+      "F3": {
+        "bts_id": "F3",
+        "bts_terrain": "river"
+      },
+      "F4": {
+        "bts_id": "F4",
+        "bts_terrain": "river"
+      },
+      "F5": {
+        "bts_id": "F5",
+        "bts_terrain": "lakes"
+      },
+      "F6": {
+        "bts_id": "F6",
+        "bts_terrain": "mountains"
+      },
+      "F7": {
+        "bts_id": "F7",
+        "bts_terrain": "river"
+      },
+      "F8": {
+        "bts_id": "F8",
+        "bts_terrain": "desert"
+      },
+      "F9": {
+        "bts_id": "F9",
+        "bts_terrain": "plains"
+      },
+      "G1": {
+        "bts_id": "G1",
+        "bts_terrain": "lakes"
+      },
+      "G10": {
+        "bts_id": "G10",
+        "bts_terrain": "river"
+      },
+      "G11": {
+        "bts_id": "G11",
+        "bts_terrain": "river"
+      },
+      "G12": {
+        "bts_id": "G12",
+        "bts_terrain": "river"
+      },
+      "G13": {
+        "bts_id": "G13",
+        "bts_terrain": "river"
+      },
+      "G2": {
+        "bts_id": "G2",
+        "bts_terrain": "river"
+      },
+      "G3": {
+        "bts_id": "G3",
+        "bts_terrain": "plains"
+      },
+      "G4": {
+        "bts_id": "G4",
+        "bts_terrain": "swamp"
+      },
+      "G5": {
+        "bts_id": "G5",
+        "bts_terrain": "river"
+      },
+      "G6": {
+        "bts_id": "G6",
+        "bts_terrain": "forest"
+      },
+      "G7": {
+        "bts_id": "G7",
+        "bts_terrain": "plains"
+      },
+      "G8": {
+        "bts_id": "G8",
+        "bts_terrain": "river"
+      },
+      "G9": {
+        "bts_id": "G9",
+        "bts_terrain": "river"
+      },
+      "H1": {
+        "bts_id": "H1",
+        "bts_terrain": "river"
+      },
+      "H10": {
+        "bts_id": "H10",
+        "bts_terrain": "lakes"
+      },
+      "H11": {
+        "bts_id": "H11",
+        "bts_terrain": "forest"
+      },
+      "H12": {
+        "bts_id": "H12",
+        "bts_terrain": "swamp"
+      },
+      "H13": {
+        "bts_id": "H13",
+        "bts_terrain": "river"
+      },
+      "H2": {
+        "bts_id": "H2",
+        "bts_terrain": "desert"
+      },
+      "H3": {
+        "bts_id": "H3",
+        "bts_terrain": "lakes"
+      },
+      "H4": {
+        "bts_id": "H4",
+        "bts_terrain": "river"
+      },
+      "H5": {
+        "bts_id": "H5",
+        "bts_terrain": "wasteland"
+      },
+      "H6": {
+        "bts_id": "H6",
+        "bts_terrain": "swamp"
+      },
+      "H7": {
+        "bts_id": "H7",
+        "bts_terrain": "desert"
+      },
+      "H8": {
+        "bts_id": "H8",
+        "bts_terrain": "wasteland"
+      },
+      "H9": {
+        "bts_id": "H9",
+        "bts_terrain": "swamp"
+      },
+      "I1": {
+        "bts_id": "I1",
+        "bts_terrain": "forest"
+      },
+      "I10": {
+        "bts_id": "I10",
+        "bts_terrain": "mountains"
+      },
+      "I11": {
+        "bts_id": "I11",
+        "bts_terrain": "wasteland"
+      },
+      "I12": {
+        "bts_id": "I12",
+        "bts_terrain": "desert"
+      },
+      "I13": {
+        "bts_id": "I13",
+        "bts_terrain": "plains"
+      },
+      "I2": {
+        "bts_id": "I2",
+        "bts_terrain": "mountains"
+      },
+      "I3": {
+        "bts_id": "I3",
+        "bts_terrain": "wasteland"
+      },
+      "I4": {
+        "bts_id": "I4",
+        "bts_terrain": "river"
+      },
+      "I5": {
+        "bts_id": "I5",
+        "bts_terrain": "desert"
+      },
+      "I6": {
+        "bts_id": "I6",
+        "bts_terrain": "mountains"
+      },
+      "I7": {
+        "bts_id": "I7",
+        "bts_terrain": "plains"
+      },
+      "I8": {
+        "bts_id": "I8",
+        "bts_terrain": "lakes"
+      },
+      "I9": {
+        "bts_id": "I9",
+        "bts_terrain": "forest"
+      }
+    },
+    "drafted_tiles": {
+      "1": {
+        "id": "1",
+        "kind": "faction",
+        "type": "seers",
+        "player_id": "95667356"
+      },
+      "2": {
+        "id": "2",
+        "kind": "faction",
+        "type": "gnomes",
+        "player_id": null
+      },
+      "3": {
+        "id": "3",
+        "kind": "faction",
+        "type": "omar",
+        "player_id": null
+      },
+      "4": {
+        "id": "4",
+        "kind": "faction",
+        "type": "inventors",
+        "player_id": "90832071"
+      },
+      "5": {
+        "id": "5",
+        "kind": "faction",
+        "type": "echsar",
+        "player_id": null
+      },
+      "6": {
+        "id": "6",
+        "kind": "terrain",
+        "type": "swamp",
+        "player_id": null
+      },
+      "7": {
+        "id": "7",
+        "kind": "terrain",
+        "type": "lakes",
+        "player_id": null
+      },
+      "8": {
+        "id": "8",
+        "kind": "terrain",
+        "type": "mountains",
+        "player_id": null
+      },
+      "9": {
+        "id": "9",
+        "kind": "terrain",
+        "type": "wasteland",
+        "player_id": null
+      },
+      "10": {
+        "id": "10",
+        "kind": "terrain",
+        "type": "desert",
+        "player_id": null
+      },
+      "11": {
+        "id": "11",
+        "kind": "terrain",
+        "type": "plains",
+        "player_id": null
+      },
+      "12": {
+        "id": "12",
+        "kind": "bonus",
+        "type": "5",
+        "player_id": null
+      },
+      "13": {
+        "id": "13",
+        "kind": "bonus",
+        "type": "8",
+        "player_id": null
+      },
+      "14": {
+        "id": "14",
+        "kind": "bonus",
+        "type": "3",
+        "player_id": null
+      },
+      "15": {
+        "id": "15",
+        "kind": "bonus",
+        "type": "9",
+        "player_id": null
+      },
+      "16": {
+        "id": "16",
+        "kind": "bonus",
+        "type": "2",
+        "player_id": null
+      },
+      "17": {
+        "id": "17",
+        "kind": "bonus",
+        "type": "7",
+        "player_id": null
+      },
+      "18": {
+        "id": "18",
+        "kind": "bonus",
+        "type": "4",
+        "player_id": null
+      },
+      "19": {
+        "id": "19",
+        "kind": "stronghold",
+        "type": "5",
+        "player_id": null
+      },
+      "20": {
+        "id": "20",
+        "kind": "stronghold",
+        "type": "13",
+        "player_id": null
+      },
+      "21": {
+        "id": "21",
+        "kind": "stronghold",
+        "type": "14",
+        "player_id": null
+      },
+      "22": {
+        "id": "22",
+        "kind": "stronghold",
+        "type": "9",
+        "player_id": null
+      },
+      "23": {
+        "id": "23",
+        "kind": "stronghold",
+        "type": "10",
+        "player_id": null
+      }
+    },
+    "scoring_tiles": {
+      "1": {
+        "scoring_id": "1",
+        "scoring_type": "10"
+      },
+      "2": {
+        "scoring_id": "2",
+        "scoring_type": "3"
+      },
+      "3": {
+        "scoring_id": "3",
+        "scoring_type": "4"
+      },
+      "4": {
+        "scoring_id": "4",
+        "scoring_type": "6"
+      },
+      "5": {
+        "scoring_id": "5",
+        "scoring_type": "9"
+      },
+      "6": {
+        "scoring_id": "6",
+        "scoring_type": "11"
+      },
+      "7": {
+        "scoring_id": "7",
+        "scoring_type": "4"
+      }
+    },
+    "knowledge_actions": {
+      "1": {
+        "action_id": "1",
+        "action_type": "6"
+      },
+      "2": {
+        "action_id": "2",
+        "action_type": "5"
+      },
+      "3": {
+        "action_id": "3",
+        "action_type": "3"
+      }
+    },
+    "favor_tiles": {
+      "1": {
+        "favor_id": "1",
+        "favor_type": "8",
+        "cult_id": "1",
+        "cult_step": "1"
+      },
+      "2": {
+        "favor_id": "2",
+        "favor_type": "8",
+        "cult_id": "1",
+        "cult_step": "1"
+      },
+      "3": {
+        "favor_id": "3",
+        "favor_type": "8",
+        "cult_id": "1",
+        "cult_step": "1"
+      },
+      "4": {
+        "favor_id": "4",
+        "favor_type": "8",
+        "cult_id": "1",
+        "cult_step": "1"
+      },
+      "5": {
+        "favor_id": "5",
+        "favor_type": "9",
+        "cult_id": "1",
+        "cult_step": "2"
+      },
+      "6": {
+        "favor_id": "6",
+        "favor_type": "9",
+        "cult_id": "1",
+        "cult_step": "2"
+      },
+      "7": {
+        "favor_id": "7",
+        "favor_type": "9",
+        "cult_id": "1",
+        "cult_step": "2"
+      },
+      "8": {
+        "favor_id": "8",
+        "favor_type": "9",
+        "cult_id": "1",
+        "cult_step": "2"
+      },
+      "9": {
+        "favor_id": "9",
+        "favor_type": "11",
+        "cult_id": "1",
+        "cult_step": "3"
+      },
+      "10": {
+        "favor_id": "10",
+        "favor_type": "11",
+        "cult_id": "1",
+        "cult_step": "3"
+      },
+      "11": {
+        "favor_id": "11",
+        "favor_type": "11",
+        "cult_id": "1",
+        "cult_step": "3"
+      },
+      "12": {
+        "favor_id": "12",
+        "favor_type": "11",
+        "cult_id": "1",
+        "cult_step": "3"
+      },
+      "13": {
+        "favor_id": "13",
+        "favor_type": "5",
+        "cult_id": "2",
+        "cult_step": "1"
+      },
+      "14": {
+        "favor_id": "14",
+        "favor_type": "5",
+        "cult_id": "2",
+        "cult_step": "1"
+      },
+      "15": {
+        "favor_id": "15",
+        "favor_type": "5",
+        "cult_id": "2",
+        "cult_step": "1"
+      },
+      "16": {
+        "favor_id": "16",
+        "favor_type": "5",
+        "cult_id": "2",
+        "cult_step": "1"
+      },
+      "17": {
+        "favor_id": "17",
+        "favor_type": "6",
+        "cult_id": "2",
+        "cult_step": "2"
+      },
+      "18": {
+        "favor_id": "18",
+        "favor_type": "6",
+        "cult_id": "2",
+        "cult_step": "2"
+      },
+      "19": {
+        "favor_id": "19",
+        "favor_type": "6",
+        "cult_id": "2",
+        "cult_step": "2"
+      },
+      "20": {
+        "favor_id": "20",
+        "favor_type": "6",
+        "cult_id": "2",
+        "cult_step": "2"
+      },
+      "21": {
+        "favor_id": "21",
+        "favor_type": "12",
+        "cult_id": "2",
+        "cult_step": "3"
+      },
+      "22": {
+        "favor_id": "22",
+        "favor_type": "12",
+        "cult_id": "2",
+        "cult_step": "3"
+      },
+      "23": {
+        "favor_id": "23",
+        "favor_type": "12",
+        "cult_id": "2",
+        "cult_step": "3"
+      },
+      "24": {
+        "favor_id": "24",
+        "favor_type": "12",
+        "cult_id": "2",
+        "cult_step": "3"
+      },
+      "25": {
+        "favor_id": "25",
+        "favor_type": "1",
+        "cult_id": "3",
+        "cult_step": "1"
+      },
+      "26": {
+        "favor_id": "26",
+        "favor_type": "1",
+        "cult_id": "3",
+        "cult_step": "1"
+      },
+      "27": {
+        "favor_id": "27",
+        "favor_type": "1",
+        "cult_id": "3",
+        "cult_step": "1"
+      },
+      "28": {
+        "favor_id": "28",
+        "favor_type": "1",
+        "cult_id": "3",
+        "cult_step": "1"
+      },
+      "29": {
+        "favor_id": "29",
+        "favor_type": "2",
+        "cult_id": "3",
+        "cult_step": "2"
+      },
+      "30": {
+        "favor_id": "30",
+        "favor_type": "2",
+        "cult_id": "3",
+        "cult_step": "2"
+      },
+      "31": {
+        "favor_id": "31",
+        "favor_type": "2",
+        "cult_id": "3",
+        "cult_step": "2"
+      },
+      "32": {
+        "favor_id": "32",
+        "favor_type": "2",
+        "cult_id": "3",
+        "cult_step": "2"
+      },
+      "33": {
+        "favor_id": "33",
+        "favor_type": "4",
+        "cult_id": "3",
+        "cult_step": "3"
+      },
+      "34": {
+        "favor_id": "34",
+        "favor_type": "4",
+        "cult_id": "3",
+        "cult_step": "3"
+      },
+      "35": {
+        "favor_id": "35",
+        "favor_type": "4",
+        "cult_id": "3",
+        "cult_step": "3"
+      },
+      "36": {
+        "favor_id": "36",
+        "favor_type": "4",
+        "cult_id": "3",
+        "cult_step": "3"
+      },
+      "37": {
+        "favor_id": "37",
+        "favor_type": "7",
+        "cult_id": "4",
+        "cult_step": "1"
+      },
+      "38": {
+        "favor_id": "38",
+        "favor_type": "7",
+        "cult_id": "4",
+        "cult_step": "1"
+      },
+      "39": {
+        "favor_id": "39",
+        "favor_type": "7",
+        "cult_id": "4",
+        "cult_step": "1"
+      },
+      "40": {
+        "favor_id": "40",
+        "favor_type": "7",
+        "cult_id": "4",
+        "cult_step": "1"
+      },
+      "41": {
+        "favor_id": "41",
+        "favor_type": "10",
+        "cult_id": "4",
+        "cult_step": "2"
+      },
+      "42": {
+        "favor_id": "42",
+        "favor_type": "10",
+        "cult_id": "4",
+        "cult_step": "2"
+      },
+      "43": {
+        "favor_id": "43",
+        "favor_type": "10",
+        "cult_id": "4",
+        "cult_step": "2"
+      },
+      "44": {
+        "favor_id": "44",
+        "favor_type": "10",
+        "cult_id": "4",
+        "cult_step": "2"
+      },
+      "45": {
+        "favor_id": "45",
+        "favor_type": "3",
+        "cult_id": "4",
+        "cult_step": "3"
+      },
+      "46": {
+        "favor_id": "46",
+        "favor_type": "3",
+        "cult_id": "4",
+        "cult_step": "3"
+      },
+      "47": {
+        "favor_id": "47",
+        "favor_type": "3",
+        "cult_id": "4",
+        "cult_step": "3"
+      },
+      "48": {
+        "favor_id": "48",
+        "favor_type": "3",
+        "cult_id": "4",
+        "cult_step": "3"
+      }
+    },
+    "invention_tiles": {
+      "1": {
+        "invention_id": "1",
+        "invention_type": "16",
+        "invention_knowledge": "fire"
+      },
+      "2": {
+        "invention_id": "2",
+        "invention_type": "1",
+        "invention_knowledge": "fire"
+      },
+      "3": {
+        "invention_id": "3",
+        "invention_type": "15",
+        "invention_knowledge": "water"
+      },
+      "4": {
+        "invention_id": "4",
+        "invention_type": "2",
+        "invention_knowledge": "water"
+      },
+      "5": {
+        "invention_id": "5",
+        "invention_type": "19",
+        "invention_knowledge": "earth"
+      },
+      "6": {
+        "invention_id": "6",
+        "invention_type": "17",
+        "invention_knowledge": "earth"
+      },
+      "7": {
+        "invention_id": "7",
+        "invention_type": "10",
+        "invention_knowledge": "air"
+      },
+      "8": {
+        "invention_id": "8",
+        "invention_type": "18",
+        "invention_knowledge": "air"
+      },
+      "9": {
+        "invention_id": "9",
+        "invention_type": "6",
+        "invention_knowledge": "fire_water"
+      },
+      "10": {
+        "invention_id": "10",
+        "invention_type": "5",
+        "invention_knowledge": "earth_air"
+      }
+    },
+    "invention_tile_types": {
+      "1": {
+        "name": "Architecture"
+      },
+      "2": {
+        "name": "Census"
+      },
+      "4": {
+        "name": "Communications"
+      },
+      "5": {
+        "name": "League of Cities"
+      },
+      "6": {
+        "name": "Sewerage"
+      },
+      "7": {
+        "name": "Steam Power"
+      },
+      "8": {
+        "name": "Professors"
+      },
+      "9": {
+        "name": "Trading Routes"
+      },
+      "10": {
+        "name": "Colleges"
+      },
+      "11": {
+        "name": "Workshop"
+      },
+      "12": {
+        "name": "Guilds"
+      },
+      "13": {
+        "name": "Schools"
+      },
+      "14": {
+        "name": "University"
+      },
+      "15": {
+        "name": "Palace"
+      },
+      "16": {
+        "name": "Monument"
+      },
+      "17": {
+        "name": "Libraries"
+      },
+      "18": {
+        "name": "Steelworks"
+      },
+      "19": {
+        "name": "Deus Ex Machina"
+      }
+    }
+  },
+  "raw_logs": {
+    "data": {
+      "data": [
+        {
+          "data": [
+            {
+              "type": "firstPlayerChosen",
+              "args": {
+                "player_id": 95699177,
+                "turn_order": [
+                  {
+                    "id": "95699177",
+                    "player_turn_order": 1
+                  },
+                  {
+                    "id": "92094455",
+                    "player_turn_order": 2
+                  },
+                  {
+                    "id": "90832071",
+                    "player_turn_order": 3
+                  },
+                  {
+                    "id": "95667356",
+                    "player_turn_order": 4
+                  }
+                ]
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95667356"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "90832071"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "92094455"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95699177"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95699177"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "92094455"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "90832071"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95667356"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95667356"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "90832071"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "92094455"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95699177"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95699177"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "92094455"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "90832071"
+              }
+            },
+            {
+              "type": "draftedTilePicked",
+              "args": {
+                "player_id": "95667356"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

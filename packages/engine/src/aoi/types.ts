@@ -5,7 +5,7 @@
 // 所有类型都必须能直接 JSON 序列化：不用 class、Map、Set、Date。
 // ============================================================
 
-export const CONTRACT_VERSION = 26;
+export const CONTRACT_VERSION = 28;
 
 // ---------- 基础 ----------
 
@@ -610,7 +610,7 @@ export type DecisionChoice =
     | { kind: "competency"; tile: CompetencyId }
     | { kind: "palaceTile"; tile: PalaceTileId }
     | { kind: "cityTile"; tile: CityTileId }
-    | { kind: "neutralBuilding"; hex: HexId }
+    | { kind: "neutralBuilding"; hex: HexId; tunnel?: boolean }
     | { kind: "neutralBuilding"; skip: true } // 不放（之后也不能再放）
     | { kind: "placeBuilding"; hex: HexId }
     | { kind: "placeBuilding"; skip: true }

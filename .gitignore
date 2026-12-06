@@ -7,7 +7,9 @@ dist
 ts-playground
 Images
 apps/frontend/public/game-assets/
-docs
+docs/*
+!docs/接口约定.md
+!docs/BGA种子生成器.md
 Claude outputs
 apps/backend/data/
 大创造时代开局工具（含DIY种族+能力板等）1126.html
