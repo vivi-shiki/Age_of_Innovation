@@ -160,32 +160,31 @@ function draftItemName(item: DraftItem): string {
 /** 把一条待决策写成一句话 */
 export function describeDecision(d: Decision, name: (seat: Seat) => string): string {
     switch (d.kind) {
-        case "pickSet": return "选择开局组合（派系、规划板、回合奖励板块）";
-        case "initialWorkshop": return "放置一个初始工坊";
+        case "pickSet": return "选开局组合";
+        case "initialWorkshop": return "放初始工坊";
         case "leech":
-            return `${name(d.from)}在旁边建造：可以获得 ${d.power} 点能量，扣 ${d.vpCost} 分`;
+            return `吸能 +${d.power} 能量${d.vpCost > 0 ? ` (−${d.vpCost} 分)` : ""}（来自 ${name(d.from)}）`;
         case "spades":
-            if (d.spades === 0) return "免费建一座工坊（建在可达范围内的家园地形上，不花钱）";
-            return `使用 ${d.spades} 把免费铲子${d.canBuild ? (d.freeWorkshop === true ? "，可以顺带建工坊（工坊不花钱）" : "，可以顺带建工坊") : ""}`;
-        case "bridge": return d.id.startsWith("setup-bridge-") ? "河流守卫开局：免费建一座桥（用自己的桥），选择位置"
-            : d.neutral === true ? "建一座白桥（创新板块「老桥」，不占自己 3 座桥的名额）：选择位置" : "选择桥的位置";
-        case "scienceLevels": return `选择一门学科前进 ${d.levels} 级`;
-        case "competency": return "选择一个能力板块";
-        case "palaceTile": return "选择一个宫殿板块";
-        case "cityTile": return "选择一个城市板块";
-        case "bookColor": return `获得 ${d.count} 本书，选择颜色`;
-        case "draftPick": return "轮抽：从规划板、派系、回合奖励板块、宫殿板块里拿一样";
-        case "neutralBuilding": return `放一座中立${STRUCTURE_NAME[d.structure]}（可以不放，不放的话以后也不能再放）`;
+            if (d.spades === 0) return "免费建工坊";
+            return `用 ${d.spades} 免费铲${d.canBuild ? (d.freeWorkshop === true ? "（可免费建工坊）" : "（可建工坊）") : ""}`;
+        case "bridge": return d.neutral === true ? "建白桥" : "建桥";
+        case "scienceLevels": return `学科 +${d.levels} 级`;
+        case "competency": return "选能力板块";
+        case "palaceTile": return "选宫殿板块";
+        case "cityTile": return "选城市板块";
+        case "bookColor": return `选 ${d.count} 本书颜色`;
+        case "draftPick": return "轮抽拿 1 项";
+        case "neutralBuilding": return `放中立${STRUCTURE_NAME[d.structure]}`;
         case "placeBuilding": {
             const what = `${d.neutral === true ? "中立" : ""}${STRUCTURE_NAME[d.structure]}`;
-            return `把一座${what}放到任意一个空的家园地形格上（不用在范围内）`;
+            return `放${what}`;
         }
-        case "swapTower": return "刚建了大学：可以把自己的一座塔和一座行会对调位置";
-        case "upgradeWorkshop": return "组成了城市：可以免费把自己的一座工坊升成行会";
-        case "futuristSetup": return "未来人开局：3 块收入板块分给第 2、4、6 轮，两块利润板块各选一面朝上";
-        case "libellasTile": return `蜻蜓人：选一块专属能力板块；同时${DISCIPLINE_NAME[d.discipline]}前进 1 级、拿 1 本${BOOK_NAME[d.discipline]}书`;
-        case "chrono": return "放一个时间旅行板块：从供应区拿 1 个学者放上去，放在可达范围内一个空格子上";
-        case "rewardOrder": return `建宫殿的奖励：选下一份拿哪个（还剩：${d.rewards.map((r) => REWARD_PACKAGE_LABEL[r]).join("、")}）`;
+        case "swapTower": return "塔与行会对调";
+        case "upgradeWorkshop": return "免费升行会";
+        case "futuristSetup": return "未来人开局摆板块";
+        case "libellasTile": return `选蜻蜓人板块（${DISCIPLINE_NAME[d.discipline]} +1 级/+1 书）`;
+        case "chrono": return "放时间旅行板块";
+        case "rewardOrder": return `选建宫殿奖励（${d.rewards.map((r) => REWARD_PACKAGE_LABEL[r]).join(" / ")}）`;
         default: {
             // 穷尽检查：接口里新增了一种决策而这里没处理时，这一行会报类型错误
             const unhandled: never = d;

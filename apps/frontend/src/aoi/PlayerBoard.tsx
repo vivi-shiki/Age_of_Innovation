@@ -269,7 +269,6 @@ function Owned({ p, color }: { p: PlayerState; color: string }) {
                         <b className="num"><AnimatedNumber value={p.power[0]} /></b>
                         <b className="num"><AnimatedNumber value={p.power[1]} /></b>
                         <b className="num owned-power-ready"><AnimatedNumber value={p.power[2]} /></b>
-                        <i>可用 {p.power[2]}</i>
                     </span>
                     {conv && <PowerConversions p={p} />}
                     <span title="金币"><CoinIcon size={20} /><b className="num"><AnimatedNumber value={p.coins} /></b></span>

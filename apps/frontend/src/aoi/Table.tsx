@@ -1,7 +1,7 @@
 import "./aoi.css";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { getLegalMoves, validateMove, type GameState, type HexId, type Move, type Seat } from "@aoi/engine/aoi";
-import { HEX_KINDS, NO_MENU, innovationTiles, menuTargets, type MenuState } from "./actionMenu.ts";
+import { HEX_KINDS, NO_MENU, innovationTiles, menuKind, menuTargets, type MenuState } from "./actionMenu.ts";
 import { ActionPanel, StatusLine } from "./ActionPanel.tsx";
 import { ActionRow } from "./ActionRow.tsx";
 import { useMissingAssets } from "./assets.ts";
@@ -14,7 +14,7 @@ import { InnovationBoard } from "./InnovationBoard.tsx";
 import { MapBoard } from "./MapBoard.tsx";
 import { NeutralPanel, NeutralSlot } from "./NeutralPanel.tsx";
 import { boardLabels, mapGeometry, reachableEmpty } from "./mapView.ts";
-import { decisionTargets, passChoices, powerPlans } from "./options.ts";
+import { decisionTargets, hexChoices, passChoices, powerPlans } from "./options.ts";
 import { PlayerBoard } from "./PlayerBoard.tsx";
 import { PlayContext, type BookMove, type PlayCtx } from "./specials.tsx";
 import { PieceFilters } from "./pieces.tsx";
@@ -144,6 +144,22 @@ export function Table({ state, name, me, actAs, send, sendSeq, log, notice, onCl
     // 书本行动"免费升行会"选好书以后：能升级的工坊（引擎认可的）
     const [bookPick, setBookPick] = useState<BookMove | null>(null);
     useEffect(() => setBookPick(null), [state.version, operator]);
+    // Esc 快捷取消 / 返回上一步（关闭格子卡片、取消选书升级、退出 pass、逐级退出行动菜单）
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return;
+            if (selected !== null) { setSelected(null); return; }
+            if (bookPick !== null) { setBookPick(null); return; }
+            if (passing) { setPassing(false); return; }
+            if (menu.hex !== null || menu.book !== null || menu.innovation !== null) {
+                setMenu({ ...NO_MENU, kind: menu.kind });
+            } else if (menu.kind !== null) {
+                setMenu(NO_MENU);
+            }
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [selected, bookPick, passing, menu]);
     const bookHexes = useMemo(
         () => (bookPick !== null && actor !== null
             ? Object.keys(state.hexes).filter((hex) => validateMove(state, actor, { ...bookPick, hex }) === null)
@@ -325,10 +341,25 @@ export function Table({ state, name, me, actAs, send, sendSeq, log, notice, onCl
                                     return;
                                 }
                             }
-                            // 行动列表正在选格子：点亮框格子就是选它；点别的格子照常打开格子卡片
+                            // 行动列表正在选格子：只有唯一合法做法时直接执行，否则进入该格做法选择；点别的格子照常打开格子卡片
                             if (menuHexes.includes(id)) {
+                                if (send && actor !== null && menu.kind !== null) {
+                                    const ok = hexChoices(state, actor, id, namer.hex).filter((c) => menuKind(c.move) === menu.kind && c.error === null);
+                                    if (ok.length === 1) {
+                                        send(ok[0].move);
+                                        return;
+                                    }
+                                }
                                 setMenu({ ...NO_MENU, kind: menu.kind, hex: id });
                                 setSelected(null);
+                            } else if (myDecision !== null && targets.has(id) && send && actor !== null) {
+                                // 地图待决策（放初始工坊、免费铲子、中立建筑、时间旅行板块、免费升行会、建桥等）：唯一合法操作一键直达
+                                const ok = hexChoices(state, actor, id, namer.hex).filter((c) => c.error === null);
+                                if (ok.length === 1) {
+                                    send(ok[0].move);
+                                } else {
+                                    setSelected(id === selected ? null : id);
+                                }
                             } else {
                                 setSelected(id === selected ? null : id);
                             }

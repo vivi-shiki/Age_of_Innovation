@@ -1,5 +1,5 @@
 import {
-    TOOLS_PER_SPADE, neighbors,
+    TOOLS_PER_SPADE,
     type GameState, type HexId, type MapGeometry, type Move, type Seat,
 } from "@aoi/engine/aoi";
 import { describeBundle } from "./describe.ts";
@@ -30,7 +30,6 @@ export function HexPanel({ geo, state, hex, name, viewed, actor, send, onClose }
     const info = geo.byId[hex];
     const h = state.hexes[hex];
     const p = state.players[viewed];
-    const near = neighbors(geo, hex).filter((id) => !geo.byId[id].river).map((id) => labels[id]);
     const choices = send && actor !== null ? hexChoices(state, actor, hex, (id) => labels[id] ?? id) : [];
 
     // 格子中心在地图上的位置（百分比），卡片跟着它走
@@ -57,11 +56,10 @@ export function HexPanel({ geo, state, hex, name, viewed, actor, send, onClose }
                 <button type="button" className="hexpanel-close" onClick={onClose} aria-label="关闭">×</button>
             </header>
 
-            <p className="hexpanel-line">
+            <p className="hexpanel-line" title={h.chrono !== undefined ? `${name(h.chrono)}的时间旅行板块（含 1 个学者；其他玩家无法在此改造或建造）` : undefined}>
                 {h.structure ? `${name(h.structure.owner)}的${STRUCTURE_NAME[h.structure.type]}`
-                    : h.chrono !== undefined ? `${name(h.chrono)}的时间旅行板块（上面有 1 个学者；别人不能在这里改造、建造，${name(h.chrono)}在这里建了建筑就拿回学者）`
+                    : h.chrono !== undefined ? `${name(h.chrono)}的时间旅行板块`
                         : "空地"}
-                <span className="muted">　相邻 {near.join(" ")}</span>
             </p>
 
             {/* 改造预览：从现在的地形开始，每多一铲变成什么，一直到正在查看的这位玩家的家园地形 */}
@@ -75,7 +73,7 @@ export function HexPanel({ geo, state, hex, name, viewed, actor, send, onClose }
                             </li>
                         ))}
                     </ol>
-                    <p className="muted">每铲 {TOOLS_PER_SPADE[p.terraforming]} 个工具（{name(viewed)}的改造轨 {p.terraforming} 级）</p>
+                    <p className="muted">每铲 {TOOLS_PER_SPADE[p.terraforming]} 工具</p>
                 </div>
             )}
 
@@ -92,12 +90,10 @@ export function HexPanel({ geo, state, hex, name, viewed, actor, send, onClose }
                                 <span>{ch.label}</span>
                                 <small>{describeBundle(ch.cost) === "无" ? "免费" : `付 ${describeBundle(ch.cost)}`}</small>
                             </button>
-                            {ch.error !== null && <small className="choice-why">{reasonText(ch.error)}</small>}
                         </li>
                     ))}
                 </ul>
             )}
-            <p className="muted hexpanel-id">引擎编号 {hex}</p>
         </section>
     );
 }
