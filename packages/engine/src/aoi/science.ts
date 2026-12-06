@@ -3,9 +3,10 @@
 //  - 升到 8 级以上要有城市钥匙，而且每门学科各要一把
 //  - 12 级每门学科只能有一个人
 // 超过上限的等级作废。
-import { DISCIPLINES, SCIENCE_KEY_THRESHOLD, SCIENCE_MAX, SCIENCE_POWER } from "./constants.js";
+import { DISCIPLINES, SCIENCE_KEY_THRESHOLD, SCIENCE_MAX, SCIENCE_POWER, SCIENCE_INCOME, SCIENCE_INCOME_LEVEL } from "./constants.js";
 import { PALACE_TILES } from "./content/palaceTiles.js";
 import { gainPower } from "./power.js";
+import { gainResources } from "./resources.js";
 import type { Applied } from "./turn.js";
 import type { Discipline, GameEvent, GameState, PlayerState, RuleError, Seat } from "./types.js";
 
@@ -37,15 +38,21 @@ export function advanceScience(state: GameState, seat: Seat, discipline: Discipl
     // 宫殿板块 18（过去与未来扩展）：宫殿建好以后，每前进 1 级得分
     const palace = p.palaceTile !== null && p.buildingsLeft.palace === 0 ? PALACE_TILES[p.palaceTile] : undefined;
     const vp = (palace?.levelVp ?? 0) * (to - from);
-    const player: PlayerState = {
+    let player: PlayerState = {
         ...p,
         science: { ...p.science, [discipline]: to },
         power: gainPower(p.power, gained).bowls,
         vp: p.vp + vp,
     };
+    // 收入已发放后，收入阶段的学科选择跨过 9 级，立即补领该学科本轮收入。
+    const newIncome = state.phase === "income" && state.turn !== null
+        && from < SCIENCE_INCOME_LEVEL && to >= SCIENCE_INCOME_LEVEL
+        ? SCIENCE_INCOME[discipline] : null;
+    if (newIncome !== null) player = gainResources(player, newIncome).player;
     const level12 = to === SCIENCE_MAX ? { ...state.board.level12, [discipline]: seat } : state.board.level12;
 
     const events: GameEvent[] = [{ type: "science", seat, discipline, from, to }];
+    if (newIncome !== null) events.push({ type: "resources", seat, delta: newIncome, reason: "income" });
     if (gained > 0) events.push({ type: "resources", seat, delta: { power: gained }, reason: "science" });
     if (vp > 0) events.push({ type: "resources", seat, delta: { vp }, reason: "palaceLevels" });
     return {
